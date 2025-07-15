@@ -3,7 +3,6 @@
 module Program = 
 
     //vse musi byt v try-with bloku
-
    
     let private printCurrentTime () =
         let currentTime = DateTime.Now.ToString("HH:mm:ss:fff")
