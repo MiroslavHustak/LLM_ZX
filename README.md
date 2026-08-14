@@ -11,7 +11,7 @@ Nemohu slíbit, že to bude fungovat dle mých představ, ale pokud ano, můžem
 - root mean square layer normalization (RMSNorm)
 - LoRA
 - batching
-- přípravu pro learning rate scheduler
+- příprava pro learning rate scheduler
 
 Vše je ještě bez optimalizace parametrů.
 
