@@ -6,7 +6,7 @@ Nemá někdo (nejlépe z ČR, SR, PL, AT, HU, to abychom neměli k sobě daleko)
 
 Ano, půjdeme proti proudu (zatím, i když už zdaleka nejsme sami) v době, kdy všichni houfně vytvářejí tzv. AI agents.
 
-Nemohu slíbit, že to bude fungovat dle mých představ, ale pokud ano, můžeme uvažovat o společné monetizaci projektu. Kód v tomto repozitáři je založen na architektuře GPT-2 s přidanými prvky používaných v moderních modelech:
+Nemohu slíbit, že to bude fungovat dle mých představ, ale pokud ano, můžeme uvažovat o společné monetizaci projektu. Kód v tomto repozitáři je založen na architektuře GPT-2 s přidanými prvky používanými v moderních modelech:
 - rotary positional embeddings
 - root mean square layer normalization (RMSNorm)
 - LoRA
