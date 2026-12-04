@@ -7,11 +7,11 @@ Nemá někdo (nejlépe z ČR, SR, PL, AT, HU, to abychom neměli k sobě daleko)
 Ano, půjdeme proti proudu (zatím, i když už zdaleka nejsme sami) v době, kdy všichni houfně vytvářejí tzv. AI agents.
 
 Nemohu slíbit, že to bude fungovat dle mých představ, ale pokud ano, můžeme uvažovat o společné monetizaci projektu. Kód v tomto repozitáři je založen na architektuře GPT-2 s přidanými prvky používanými v moderních modelech:
-- rotary positional embeddings
-- root mean square layer normalization (RMSNorm)
+- Rotary positional embeddings
+- Root mean square layer normalization (RMSNorm)
 - LoRA
-- batching
-- příprava pro learning rate scheduler
+- Batching
+- Příprava pro learning rate scheduler
 
 Vše je ještě bez optimalizace parametrů.
 
@@ -32,11 +32,11 @@ Looking for a collaborator to join my side project: a “mini LLM from scratch�
 We’ll be using TorchSharp, with the goal of doing fully local fine-tuning of models whose data must never leave the user’s “secure environment”. I can’t promise it will turn out exactly as I imagine, but if it does, we can seriously think about joint monetisation.
 
 The foundation is my own from-scratch GPT-2 like code with additional modern features:
-- rotary positional embeddings (RoPE)
-- root mean square layer normalization (RMSNorm)
+- Rotary positional embeddings (RoPE)
+- Root mean square layer normalization (RMSNorm)
 - LoRA
-- proper batching
-- groundwork for LR schedulers
+- Proper batching
+- Groundwork for LR schedulers
 
 All of this still completely un-optimised. Still on the to-do list:
 - Efficient attention implementations, including use of available optimised kernels (SDPA / FlashAttention) and, where needed, custom native operations in C++/CUDA
