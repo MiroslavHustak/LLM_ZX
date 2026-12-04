@@ -16,10 +16,12 @@ Nemohu slíbit, že to bude fungovat dle mých představ, ale pokud ano, můžem
 Vše je ještě bez optimalizace parametrů.
 
 Zbývá ještě minimálně:
-- flash attention a fuse ops (zřejmě bude nutné to udělat v C++, rád bych sice Rust, který se učím, ale nevím, jestli to v něm půjde, asi ne ...)
-- implementace real-world tokenizátoru (zatím mám jen jednoduchou simulaci)
-- implementace dostupných open weights
-- kód pro zpracování dat pro fine-tuning
+- Efektivní implementace attention mechanismů, včetně využití dostupných optimalizovaných kernelů (SDPA / FlashAttention) a případně vlastních nativních operací v C++/CUDA
+- Implementace real-world tokenizátoru (zatím mám jen jednoduchou simulaci)
+- Získání a implementace existujících open-weight modelů a podpora dalších architektur nad rámec GPT-2
+- Kompletní pipeline pro přípravu dat a lokální fine-tuning
+- Optimalizace paměťových nároků a výpočetního výkonu
+- Testování
 
 Konkurence samozřejmě existuje (např. Hugging Face Transformers + PEFT + vLLM nebo TensorRT-LLM, a hlavně pak Ollama + lokální fine-tuning či dnes už možná budou uvolněné lokální modely od OpenAI a dalších firem). U konkurence se dá očekávat, že bude příliš komplexní pro malé projekty – vlastní mini-framework umožní plnou kontrolu nad architekturou a experimenty. Bude to chtít společným úsilím sehnat přístup k PC s CUDA-compatible GPU. Prosím ozvěte se přes DM nebo email uvedený v kontaktech jen v případě vážného zájmu. Díky :-).
 
@@ -36,12 +38,13 @@ The foundation is my own from-scratch GPT-2 like code with additional modern fea
 - proper batching
 - groundwork for LR schedulers
 
-All of this still completely un-optimised. Still on the to-do list (quite a lot, hence the call for help):
-- flash attention and kernel fusions (will probably have to be written in C++; I’d love to do it in Rust which I’m learning, but I’m not sure it’s realistic)
-- proper real-world tokenizer (right now there’s only code simulating simple tokenizer)
-- loading existing open-weight models
-- full data-pre-processing pipeline for fine-tuning
-- other stuff I'm not aware yet
+All of this still completely un-optimised. Still on the to-do list:
+- Efficient attention implementations, including use of available optimised kernels (SDPA / FlashAttention) and, where needed, custom native operations in C++/CUDA
+- Proper real-world tokenizer implementations and compatibility with existing models (right now there’s only code simulating simple tokenizer)
+- Loading weights from open-weight models (safetensors / Hugging Face format) and support for additional architectures beyond GPT-2
+- A complete data-preprocessing pipeline and local fine-tuning workflow
+- Memory and computational performance optimisation
+- Testing
 
 Yes, competition exists – Hugging Face Transformers + PEFT, vLLM, TensorRT-LLM, Ollama, maybe even local models from OpenAI & co. by the time we’re done.
 The difference: those solutions are huge and heavyweight. Our own tiny framework will give us 100 % control over every line of code and make experimentation actually fun. We’ll need to figure out (together) how to get access to a decent CUDA GPU for development. If you’re seriously interested, drop me a DM or use the e-mail in my profile. Please spare me casual “sounds cool” replies – only genuine interest, thanks! :-)
